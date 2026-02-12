@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Chahat ❤️</title>
+
+<style>
+body {
+margin: 0;
+padding: 0;
+overflow: hidden;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(-45deg, #ff4e8a, #ff9a9e, #ff758c, #ff7eb3);
+background-size: 400% 400%;
+animation: gradientMove 8s ease infinite;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+text-align: center;
+color: white;
+}
+
+@keyframes gradientMove {
+0% {background-position: 0% 50%;}
+50% {background-position: 100% 50%;}
+100% {background-position: 0% 50%;}
+}
+
+.container {
+z-index: 5;
+}
+
+.envelope {
+font-size: 70px;
+animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+0%,100% { transform: translateY(0);}
+50% { transform: translateY(-12px);}
+}
+
+.creator {
+margin-top: 5px;
+font-size: 14px;
+opacity: 0.9;
+}
+
+h1 {
+margin-top: 20px;
+font-size: 26px;
+}
+
+button {
+padding: 12px 25px;
+font-size: 18px;
+border: none;
+border-radius: 40px;
+margin: 12px;
+cursor: pointer;
+transition: 0.3s ease;
+}
+
+#yesBtn {
+background: #ff1744;
+color: white;
+font-size: 20px;
+}
+
+#noBtn {
+background: white;
+color: black;
+position: absolute;
+}
+
+.footer {
+position: absolute;
+bottom: 15px;
+font-size: 14px;
+font-style: italic;
+}
+
+.balloon {
+position: absolute;
+font-size: 30px;
+animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+from { transform: translateY(100vh);}
+to { transform: translateY(-20vh);}
+}
+
+canvas {
+position: fixed;
+top: 0;
+left: 0;
+pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="envelope">💌</div>
+<div class="creator">Created by cheesecake and wine co</div>
+<h1 id="question">Hey Chahat ❤️<br>Will you be my Valentine?</h1>
+<button id="yesBtn">Yes 😍</button>
+<button id="noBtn">No 😜</button>
+</div>
+
+<div class="footer">"Made with love just for you"</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+/* Move NO button (Works on hover + iPhone touch) */
+function moveNoButton() {
+const x = Math.random() * (window.innerWidth - 120);
+const y = Math.random() * (window.innerHeight - 60);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+noBtn.style.transform = "scale(1.4) rotate(" + (Math.random()*30 -15) + "deg)";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+/* Balloons continuously */
+setInterval(() => {
+const balloon = document.createElement("div");
+balloon.classList.add("balloon");
+balloon.innerHTML = "🎈";
+balloon.style.left = Math.random() * 100 + "vw";
+document.body.appendChild(balloon);
+setTimeout(() => balloon.remove(), 8000);
+}, 1200);
+
+/* YES CLICK */
+document.getElementById("yesBtn").addEventListener("click", function(){
+document.getElementById("question").innerHTML =
+"Thanks a lot for accepting my valentine proposal..<br>and being with me always.<br>I love you ❤️<br>Can’t wait to spend this lovely night with you.";
+this.style.display = "none";
+noBtn.style.display = "none";
+startFireworks();
+});
+
+/* FIRECRACKER EFFECT */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startFireworks(){
+for(let i=0;i<15;i++){
+setTimeout(() => createExplosion(), i*500);
+}
+}
+
+function createExplosion(){
+const x = Math.random() * canvas.width;
+const y = Math.random() * canvas.height / 1.5;
+
+for(let i=0;i<50;i++){
+const angle = Math.random() * 2 * Math.PI;
+const speed = Math.random() * 6 + 2;
+const dx = Math.cos(angle) * speed;
+const dy = Math.sin(angle) * speed;
+
+let px = x;
+let py = y;
+
+let life = 50;
+
+const interval = setInterval(() => {
+ctx.beginPath();
+ctx.arc(px, py, 3, 0, 2*Math.PI);
+ctx.fillStyle = `hsl(${Math.random()*360},100%,60%)`;
+ctx.fill();
+px += dx;
+py += dy;
+life--;
+if(life<=0) clearInterval(interval);
+}, 20);
+}
+}
+
+</script>
+
+</body>
+</html>
